@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gaddamidi Vinay Goud | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="Portfolio of Gaddamidi Vinay Goud - B.Sc CSCS student with interests in cybersecurity, data and technology."
+  />
+
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --bg-alt: #ffffff;
+      --bg-dark: #000000;
+      --text-main: #111111;
+      --text-muted: #6e6e73;
+      --border-subtle: #d2d2d7;
+      --accent: #0071e3;
+      --accent-soft: #e8f2ff;
+      --radius-lg: 24px;
+      --max-width: 1040px;
+    }
+
+    /* Dark mode variables */
+    :root[data-theme="dark"] {
+      --bg: #000000;
+      --bg-alt: #111111;
+      --bg-dark: #000000;
+      --text-main: #f5f5f7;
+      --text-muted: #a1a1aa;
+      --border-subtle: #2c2c2e;
+      --accent: #0a84ff;
+      --accent-soft: rgba(10, 132, 255, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* NAVBAR – Apple-like + theme toggle */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(245, 245, 247, 0.85);
+      border-bottom: 1px solid rgba(210, 210, 215, 0.7);
+    }
+
+    [data-theme="dark"] header {
+      background: rgba(0, 0, 0, 0.85);
+      border-bottom: 1px solid rgba(44, 44, 46, 0.9);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 0;
+      font-size: 0.82rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .nav-logo {
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-main);
+    }
+
+    .nav-logo-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--text-main);
+      display: grid;
+      place-items: center;
+      color: var(--bg);
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      color: var(--text-main);
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 0.15rem;
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 1px;
+      background: var(--text-main);
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a.active {
+      font-weight: 500;
+    }
+
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .theme-toggle {
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      padding: 0.25rem 0.7rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text-main);
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .theme-toggle-icon {
+      font-size: 0.9rem;
+    }
+
+    .theme-toggle:hover {
+      background: var(--bg-alt);
+      border-color: #b0b0b5;
+      transform: translateY(-1px);
+    }
+
+    /* HERO – Apple-style */
+    .hero {
+      padding: 5rem 0 4rem;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 5vw, 3.4rem);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-title span {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--text-main), #555);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-main);
+      max-width: 36rem;
+      margin: 0 auto;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-secondary {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 32rem;
+      margin: 0.2rem auto 1.8rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.65rem 1.5rem;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.18s ease,
+        border-color 0.18s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--text-main);
+      color: var(--bg);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-secondary {
+      border-color: var(--text-main);
+      color: var(--text-main);
+      background: transparent;
+    }
+
+    .btn-secondary:hover {
+      background: var(--text-main);
+      color: var(--bg);
+    }
+
+    .hero-meta-row {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .hero-meta-row span::before {
+      content: "• ";
+    }
+
+    .hero-meta-row span:first-child::before {
+      content: "";
+    }
+
+    /* SECTIONS */
+    .section {
+      padding: 4rem 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-kicker {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.35rem;
+      color: var(--text-main);
+    }
+
+    .section-desc {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      max-width: 30rem;
+      margin: 0 auto;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 820px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .card {
+      border-radius: var(--radius-lg);
+      padding: 1.6rem 1.7rem;
+      background: var(--bg-alt);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #b0b0b5;
+      box-shadow: 0 14px 45px rgba(0, 0, 0, 0.06);
+    }
+
+    .card-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.25rem;
+      color: var(--text-main);
+    }
+
+    .card-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0.7rem;
+    }
+
+    .card-body {
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.9rem;
+      font-size: 0.78rem;
+    }
+
+    .tag {
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg);
+      color: var(--text-main);
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-top: 0.9rem;
+      font-size: 0.86rem;
+      color: var(--accent);
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* RESUME */
+    .resume-layout {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 820px) {
+      .resume-layout {
+        grid-template-columns: 1.6fr 1.2fr;
+      }
+    }
+
+    .resume-item-title {
+      font-weight: 600;
+      font-size: 0.96rem;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+    }
+
+    .resume-item-sub {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .resume-list {
+      list-style: none;
+      margin-top: 0.7rem;
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    .resume-list li + li {
+      margin-top: 0.18rem;
+    }
+
+    .resume-cta {
+      margin-top: 0.9rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .resume-cta a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* SKILLS */
+    .skills-card {
+      border-radius: var(--radius-lg);
+      padding: 1.7rem;
+      background: var(--bg-alt);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .skills-groups {
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    @media (min-width: 820px) {
+      .skills-groups {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .skills-group-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .skills-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+    }
+
+    .chip {
+      padding: 0.24rem 0.8rem;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+    }
+
+    /* CONTACT */
+    .contact-layout {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 820px) {
+      .contact-layout {
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.1fr);
+      }
+    }
+
+    form {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.15rem;
+      display: inline-block;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-alt);
+      font-size: 0.88rem;
+      outline: none;
+      color: var(--text-main);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      background: var(--bg-alt);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .contact-card {
+      border-radius: var(--radius-lg);
+      padding: 1.7rem;
+      background: var(--bg-alt);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .contact-links p {
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .contact-links p + p {
+      margin-top: 0.4rem;
+    }
+
+    .contact-links a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 1.5rem 0 2rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* SCROLL ANIMATIONS – base + variants */
+
+    .reveal {
+      opacity: 0;
+      transition:
+        opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
+        transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-up {
+      transform: translateY(24px);
+    }
+
+    .reveal-left {
+      transform: translateX(-32px);
+    }
+
+    .reveal-right {
+      transform: translateX(32px);
+    }
+
+    .reveal-scale {
+      transform: scale(0.96);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateX(0) translateY(0) scale(1);
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 3.8rem;
+      }
+
+      .section {
+        padding: 3.2rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <nav class="nav">
+          <div class="nav-left">
+            <div class="nav-logo">
+              <div class="nav-logo-dot">VG</div>
+              <span>GADDAMIDI VINAY GOUD</span>
+            </div>
+            <div class="nav-links">
+              <a href="#about" class="nav-link active">About</a>
+              <a href="#projects" class="nav-link">Projects</a>
+              <a href="#resume" class="nav-link">Resume</a>
+              <a href="#skills" class="nav-link">Skills</a>
+              <a href="#contact" class="nav-link">Contact</a>
+            </div>
+          </div>
+          <div class="nav-right">
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+              <span class="theme-toggle-icon" id="themeIcon">☾</span>
+              <span id="themeLabel">Dark</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main>
+      <!-- Hero / About -->
+      <section id="about" class="hero reveal reveal-up" data-delay="0">
+        <div class="container">
+          <p class="hero-eyebrow">Portfolio</p>
+          <h1 class="hero-title">
+            Hi, I'm <span>Gaddamidi&nbsp;Vinay&nbsp;Goud.</span>
+          </h1>
+          <p class="hero-subtitle">
+            B.Sc Computer Science with Cognitive Systems (CSCS) student at GITAM University, Hyderabad.
+          </p>
+          <p class="hero-secondary">
+            I’m exploring how systems work, how data creates insights, and how to secure digital environments.
+            My interests include cybersecurity, data analytics and technology-driven problem solving.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View projects</a>
+            <a href="#contact" class="btn btn-secondary">Contact me</a>
+          </div>
+
+          <div class="hero-meta-row">
+            <span>Hyderabad, India</span>
+            <span>Open to internships & projects</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects" class="section">
+        <div class="container">
+          <div class="section-header reveal reveal-up" data-delay="0">
+            <p class="section-kicker">Projects</p>
+            <h2 class="section-title">Work and hands-on learning</h2>
+            <p class="section-desc">
+              A mix of academic, internship and self-driven work where I applied machine learning, security and
+              data skills.
+            </p>
+          </div>
+
+          <div class="grid grid-2">
+            <!-- Spam SMS ML -->
+            <article class="card reveal reveal-left" data-delay="80">
+              <p class="card-label">Machine Learning</p>
+              <h3 class="card-title">Spam SMS Filtering Using Machine Learning Technique</h3>
+              <p class="card-meta">2025 · Academic project</p>
+              <p class="card-body">
+                Built a model to classify SMS messages as spam or ham using machine learning. Focused on
+                preprocessing text, extracting features and training a classifier to reduce unwanted messages
+                and improve detection accuracy.
+              </p>
+              <div class="card-tags">
+                <span class="tag">Machine Learning</span>
+                <span class="tag">Text Classification</span>
+                <span class="tag">Spam Detection</span>
+                <span class="tag">Python (expected)</span>
+              </div>
+            </article>
+
+            <!-- Portfolio -->
+            <article class="card reveal reveal-right" data-delay="120">
+              <p class="card-label">Web</p>
+              <h3 class="card-title">Personal Portfolio Website</h3>
+              <p class="card-meta">2025 · Self project</p>
+              <p class="card-body">
+                A clean, Apple-inspired portfolio site to showcase my education, projects, internships and
+                certifications. Built with simple HTML and CSS, focusing on clarity, typography and responsive
+                layout.
+              </p>
+              <div class="card-tags">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">Responsive Design</span>
+              </div>
+              <a
+                href="https://github.com/vinaygoud12"
+                class="card-link"
+                target="_blank"
+                rel="noopener"
+              >
+                View on GitHub →
+              </a>
+            </article>
+
+            <!-- Cybersecurity internship -->
+            <article class="card reveal reveal-left" data-delay="160">
+              <p class="card-label">Cybersecurity</p>
+              <h3 class="card-title">Cybersecurity Internship Tasks</h3>
+              <p class="card-meta">Launched Global · 2 months</p>
+              <p class="card-body">
+                Contributed to monitoring network activity and identifying potential vulnerabilities. Learned
+                how organizations think about threats, risks and security best practices in real-world
+                environments.
+              </p>
+              <div class="card-tags">
+                <span class="tag">Network Security</span>
+                <span class="tag">Threat Analysis</span>
+                <span class="tag">Cybersecurity Fundamentals</span>
+              </div>
+            </article>
+
+            <!-- Data analyst internship -->
+            <article class="card reveal reveal-right" data-delay="200">
+              <p class="card-label">Data</p>
+              <h3 class="card-title">Data Analyst Internship Tasks</h3>
+              <p class="card-meta">Cognifyz · 45 days</p>
+              <p class="card-body">
+                Gained experience with data cleaning, organizing datasets and preparing simple reports. Improved
+                my understanding of how data analytics supports decisions and business insights.
+              </p>
+              <div class="card-tags">
+                <span class="tag">Data Cleaning</span>
+                <span class="tag">Power BI (learning)</span>
+                <span class="tag">Python for Data</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Resume -->
+      <section id="resume" class="section">
+        <div class="container">
+          <div class="section-header reveal reveal-up" data-delay="0">
+            <p class="section-kicker">Resume</p>
+            <h2 class="section-title">Education & experience</h2>
+            <p class="section-desc">
+              A snapshot of my academic background, internships and certifications. A full resume PDF can be
+              linked here later.
+            </p>
+          </div>
+
+          <div class="resume-layout">
+            <!-- Left side -->
+            <div class="grid">
+              <article class="card reveal reveal-up" data-delay="60">
+                <p class="card-label">Education</p>
+                <p class="resume-item-title">
+                  Bachelor of Science – Computer Science with Cognitive Systems (CSCS)
+                </p>
+                <p class="resume-item-sub">GITAM University, Hyderabad · Expected 2026</p>
+                <ul class="resume-list">
+                  <li>Degree combining computer science with cognitive systems and modern technologies.</li>
+                </ul>
+              </article>
+
+              <article class="card reveal reveal-up" data-delay="100">
+                <p class="resume-item-title">
+                  Intermediate – Mathematics, Physics, Chemistry (MPC)
+                </p>
+                <p class="resume-item-sub">Sri Chaitanya Jr. College, Hyderabad · 2023</p>
+                <ul class="resume-list">
+                  <li>Strengthened fundamentals in mathematics and physical sciences.</li>
+                </ul>
+              </article>
+
+              <article class="card reveal reveal-up" data-delay="140">
+                <p class="resume-item-title">SSC (High School)</p>
+                <p class="resume-item-sub">Geetha School, Medak · 2021</p>
+              </article>
+
+              <article class="card reveal reveal-up" data-delay="180">
+                <p class="card-label">Internships</p>
+                <p class="resume-item-title">Cybersecurity Intern – Launched Global</p>
+                <p class="resume-item-sub">Duration: 2 months</p>
+                <ul class="resume-list">
+                  <li>Assisted in monitoring network activity and identifying potential vulnerabilities.</li>
+                  <li>Supported threat analysis and basic risk assessment tasks.</li>
+                </ul>
+              </article>
+
+              <article class="card reveal reveal-up" data-delay="220">
+                <p class="resume-item-title">Data Analyst Intern – Cognifyz</p>
+                <p class="resume-item-sub">Duration: 45 days</p>
+                <ul class="resume-list">
+                  <li>Worked on data cleaning, organizing datasets and preparing simple reports.</li>
+                  <li>Gained exposure to data analytics workflows.</li>
+                </ul>
+              </article>
+            </div>
+
+            <!-- Right side – Certifications -->
+            <div class="grid">
+              <article class="card reveal reveal-up" data-delay="80">
+                <p class="card-label">Certifications – Cybersecurity</p>
+                <ul class="resume-list">
+                  <li>Google Cybersecurity Professional</li>
+                  <li>NVIDIA – Networking</li>
+                  <li>Cybersecurity Attack and Defense Fundamentals – EC-Council</li>
+                  <li>Ethical Hacking with Kali Linux – IBM</li>
+                  <li>Threat Analysis – Cisco</li>
+                  <li>Cybercrime – Royal Holloway, University of London</li>
+                  <li>AWS Security – Encryption Fundamentals</li>
+                </ul>
+              </article>
+
+              <article class="card reveal reveal-up" data-delay="130">
+                <p class="card-label">Certifications – Supply chain</p>
+                <ul class="resume-list">
+                  <li>Supply Chain Management and Analytics – Unilever</li>
+                  <li>Supply Chain Digitization: Strategy and Design – IIM Ahmedabad (IIMA)</li>
+                </ul>
+              </article>
+
+              <article class="card reveal reveal-up" data-delay="180">
+                <p class="card-label">Certifications – Data & tools</p>
+                <ul class="resume-list">
+                  <li>TCS MasterCraft™ DataPlus</li>
+                  <li>Microsoft Power BI</li>
+                  <li>Meta Python Data Analytics</li>
+                </ul>
+                <p class="resume-cta">
+                  Hackathon participation: Elan & nVision, IIT Hyderabad.
+                </p>
+                <p class="resume-cta">
+                  (You can add a resume PDF link here later:
+                  <a href="#" target="_blank" rel="noopener">View resume PDF</a>.)
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills" class="section">
+        <div class="container">
+          <div class="section-header reveal reveal-up" data-delay="0">
+            <p class="section-kicker">Skills</p>
+            <h2 class="section-title">What I work with</h2>
+            <p class="section-desc">
+              A mix of cybersecurity, data, computer science and soft skills built through courses,
+              certifications and internships.
+            </p>
+          </div>
+
+          <div class="skills-card reveal reveal-scale" data-delay="60">
+            <div class="skills-groups">
+              <div>
+                <p class="skills-group-title">Cybersecurity & networking</p>
+                <div class="skills-chips">
+                  <span class="chip">Cybersecurity Fundamentals</span>
+                  <span class="chip">Threat Analysis</span>
+                  <span class="chip">Network Security</span>
+                  <span class="chip">Ethical Hacking (Basics)</span>
+                  <span class="chip">Cybercrime Concepts</span>
+                  <span class="chip">AWS Security (Encryption)</span>
+                </div>
+              </div>
+
+              <div>
+                <p class="skills-group-title">Data & analytics</p>
+                <div class="skills-chips">
+                  <span class="chip">Data Cleaning</span>
+                  <span class="chip">Python for Data</span>
+                  <span class="chip">Power BI</span>
+                  <span class="chip">Basic Data Visualization</span>
+                  <span class="chip">Machine Learning (Intro)</span>
+                </div>
+              </div>
+
+              <div>
+                <p class="skills-group-title">Computer science & tools</p>
+                <div class="skills-chips">
+                  <span class="chip">Computer Science Fundamentals</span>
+                  <span class="chip">C++</span>
+                  <span class="chip">Python</span>
+                  <span class="chip">HTML</span>
+                  <span class="chip">Basic SQL</span>
+                </div>
+              </div>
+
+              <div>
+                <p class="skills-group-title">Soft skills</p>
+                <div class="skills-chips">
+                  <span class="chip">Communication</span>
+                  <span class="chip">Research</span>
+                  <span class="chip">Attention to Detail</span>
+                  <span class="chip">Teamwork</span>
+                  <span class="chip">Problem Solving</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="section">
+        <div class="container">
+          <div class="section-header reveal reveal-up" data-delay="0">
+            <p class="section-kicker">Contact</p>
+            <h2 class="section-title">Let’s connect</h2>
+            <p class="section-desc">
+              Reach out for internships, collaboration, or just to talk about cybersecurity, data and tech.
+            </p>
+          </div>
+
+          <div class="contact-layout">
+            <!-- Form -->
+            <div class="contact-card reveal reveal-left" data-delay="60">
+              <form action="mailto:vgoud7092@gmail.com" method="post" enctype="text/plain">
+                <div>
+                  <label for="name">Name</label>
+                  <input id="name" name="name" type="text" placeholder="Your name" required />
+                </div>
+                <div>
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" placeholder="you@example.com" required />
+                </div>
+                <div>
+                  <label for="message">Message</label>
+                  <textarea id="message" name="message" placeholder="How can I help?"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Send message</button>
+              </form>
+            </div>
+
+            <!-- Direct links -->
+            <div class="contact-card reveal reveal-right" data-delay="100">
+              <div class="contact-links">
+                <p>
+                  Email:
+                  <a href="mailto:vgoud7092@gmail.com">vgoud7092@gmail.com</a>
+                </p>
+                <p>
+                  GitHub:
+                  <a href="https://github.com/vinaygoud12" target="_blank" rel="noopener">
+                    github.com/vinaygoud12
+                  </a>
+                </p>
+                <p>
+                  LinkedIn:
+                  <a
+                    href="https://www.linkedin.com/in/g-vinay-goud-4a91a0285/"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    linkedin.com/in/g-vinay-goud-4a91a0285
+                  </a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container footer-inner">
+        <span>© <span id="year"></span> Gaddamidi Vinay Goud</span>
+        <span>Designed with an Apple-style touch.</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Active nav on scroll
+    const sections = document.querySelectorAll("section[id]");
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    function setActiveNav() {
+      let current = "";
+      const scrollPos = window.scrollY + 120;
+
+      sections.forEach((section) => {
+        const top = section.offsetTop;
+        const height = section.offsetHeight;
+        if (scrollPos >= top && scrollPos < top + height) {
+          current = section.id;
+        }
+      });
+
+      navLinks.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + current);
+      });
+    }
+
+    window.addEventListener("scroll", setActiveNav);
+
+    // Reveal on scroll (Option D – mixed animations)
+    const revealElements = document.querySelectorAll(".reveal");
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            const delay = el.dataset.delay ? parseInt(el.dataset.delay, 10) : 0;
+            el.style.transitionDelay = delay + "ms";
+            el.classList.add("visible");
+            revealObserver.unobserve(el);
+          }
+        });
+      },
+      { threshold: 0.18 }
+    );
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    // Theme toggle
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      localStorage.setItem("vg-theme", theme);
+      if (theme === "dark") {
+        themeIcon.textContent = "☀︎";
+        themeLabel.textContent = "Light";
+      } else {
+        themeIcon.textContent = "☾";
+        themeLabel.textContent = "Dark";
+      }
+    }
+
+    const savedTheme = localStorage.getItem("vg-theme") || "light";
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const current = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(current);
+    });
+  </script>
+</body>
+</html>
